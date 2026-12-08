@@ -1,0 +1,2 @@
+pyserial>=3.5   # --serial (BT clássico via rfcomm ou cabo USB)
+bleak>=0.22     # --ble / --ble-scan
