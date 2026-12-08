@@ -1,0 +1,33 @@
+{
+  "name": "troller_obd",
+  "version": "0.1.0",
+  "description": "Protocolo KWP2000 (ISO 14230, linha K) da central Siemens VDO SID901 do Troller T4 3.0: quadros, ELM327, decodificação dos blocos 21 01/21 02 e falhas (serviço 18). C++17 puro, sem Arduino.",
+  "keywords": [
+    "obd",
+    "kwp2000",
+    "iso14230",
+    "k-line",
+    "elm327",
+    "troller",
+    "sid901"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/besser/troller-obd2.git"
+  },
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "cpp/src",
+    "includeDir": "cpp/src"
+  },
+  "export": {
+    "include": [
+      "cpp/src",
+      "library.json",
+      "LICENSE",
+      "README.md"
+    ]
+  }
+}

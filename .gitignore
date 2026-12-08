@@ -9,3 +9,6 @@ referencia/
 # Serena e Claude Code (memórias e configuração locais)
 .serena/
 .claude/
+
+# PlatformIO
+.pio/

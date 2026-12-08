@@ -93,6 +93,27 @@ python3 -m unittest                                      # testes com um ELM sim
 
 A forma de conexão que funcionou fica salva em `~/.config/troller_obd/method` e é tentada primeiro na próxima vez.
 
+## Biblioteca C++ (`troller_obd`)
+
+C++17 puro, sem Arduino, em `cpp/src`. Serve para ESP32, PC e qualquer outro alvo:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `kwp.h` | ELM327: formas de conexão, separar linhas e bytes, critério do `10 81`, lista branca de pedidos só de leitura, modo 01 (velocidade) |
+| `kline.h` | quadros ISO 14230 para a linha K sem o ELM327: montar, ler, checksum, `7F xx 78` |
+| `sid901.h` | `sid901Decode`: blocos `21 01` e `21 02` → `Sid901Live` (rpm, rail, pedal, temperatura...) |
+| `dtc.h` | serviço 18: códigos de falha, situação e descrição |
+
+No PlatformIO, as tags `cpp-vX.Y.Z` marcam as versões:
+
+```ini
+lib_deps = https://github.com/besser/troller-obd2.git#cpp-v0.1.0
+build_unflags = -std=gnu++11
+build_flags = -std=gnu++17
+```
+
+Testes no PC: `cd cpp && pio test -e native`.
+
 ## Contribuições
 
 Capturas de outros Troller (outros anos e versões da central), fórmulas confirmadas com scanner e correções são bem-vindas. Abra uma issue com os bytes crus (`61 01 ...`) e o que o painel ou o scanner mostrava no mesmo momento. **Apague o VIN** antes de publicar.
