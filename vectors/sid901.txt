@@ -1,0 +1,12 @@
+# Vetores de teste da decodificação dos blocos 21 01 / 21 02 da SID901.
+# Lidos pelos testes das libs C++ (cpp/test) e Kotlin (kotlin/src/test). Quadros reais capturados no carro.
+#
+# Formato: nome | descrição | 21 01 sem o "61 01" | 21 02 sem o "61 02" (ou -) | campo=valor ...
+# Campos: rpm railBar pedalPct airKgH batteryV (tolerância 0,01) e coolantC intakeC fuelC injection
+# secondsRunning engineRunning acRequest acCompressor (inteiros; os três últimos só com o 21 02, 1 = sim).
+# Para contribuir: acrescente uma linha com os bytes crus e os valores que o painel/scanner mostrava.
+
+marcha_lenta_ac | Teste 2, 01:31:32: marcha lenta, A/C pedido | FE 17 71 01 47 30 34 0C CE 00 00 00 4F 03 5A 00 00 47 51 10 18 FF 2E 00 00 00 47 0C 48 5D 00 30 00 D7 7A 2A 7F AF 7D B2 7B B9 12 | 03 01 00 00 00 00 01 00 00 00 00 00 | rpm=781 railBar=314.3 pedalPct=0 airKgH=61.42 batteryV=12.875 coolantC=50 intakeC=31 fuelC=32 injection=46 secondsRunning=255 engineRunning=1 acRequest=1 acCompressor=0
+pedal_fundo | Teste 2, 01:37:09: pisada forte (b10/b11 = 6F 02) | FE 17 71 01 47 30 34 0C CE 00 6F 02 4F 03 5A 00 00 47 51 10 18 FF 2E 00 00 00 47 0C 48 5D 00 30 00 D7 7A 2A 7F AF 7D B2 7B B9 12 | - | rpm=781 railBar=314.3 pedalPct=62.3 airKgH=61.42 batteryV=12.875 coolantC=50 intakeC=31 fuelC=32 injection=46 secondsRunning=255
+marcha_lenta_812 | Teste 1 (02/12): marcha lenta a 812 rpm, sem o 21 02 | 19 19 71 01 45 32 B0 0C D3 00 00 00 7B 03 4E 00 00 45 51 10 18 07 33 00 00 00 A6 0C 44 5E 00 30 00 F9 76 DC 7C 5D 81 30 7E 8E 12 | - | rpm=812 railBar=323.8 pedalPct=0 airKgH=64.25 batteryV=13.1875 coolantC=38 intakeC=29 fuelC=28 injection=51 secondsRunning=7
+motor_desligado | Teste no carro 02/12 00:05: motor desligado, 11,9 V | 00 00 72 01 40 33 00 00 C1 00 00 00 BC 03 3F 00 00 40 51 10 18 00 00 00 00 00 00 00 3E 5E 00 30 00 00 00 00 00 00 00 00 00 00 14 | - | rpm=0 railBar=0 pedalPct=0 airKgH=0 batteryV=12.0625 coolantC=23 intakeC=24 fuelC=22 injection=0 secondsRunning=0

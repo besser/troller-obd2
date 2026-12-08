@@ -1,0 +1,7 @@
+# Vetores de teste da leitura de falhas (serviço 18, resposta 58 N [hi lo situação]×N).
+# Formato: nome | resposta (hex) | códigos com a situação em hex (CÓDIGO:SS, separados por espaço), - para nenhum, ou ERRO se não é resposta positiva
+
+nenhuma | 58 00 | -
+duas | 58 02 03 80 E0 01 15 20 | P0380:E0 P0115:20
+letras | 58 03 00 87 E0 12 34 20 C1 00 60 | P0087:E0 P1234:20 U0100:60
+negativa | 7F 18 11 | ERRO

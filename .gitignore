@@ -12,3 +12,8 @@ referencia/
 
 # PlatformIO
 .pio/
+
+# Gradle (lib Kotlin)
+.gradle/
+.kotlin/
+build/

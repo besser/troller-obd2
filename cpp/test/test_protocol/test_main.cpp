@@ -1,6 +1,10 @@
 #include <unity.h>
 
 #include <cmath>
+#include <fstream>
+#include <map>
+#include <sstream>
+#include <string>
 
 #include "dtc.h"
 #include "kline.h"
@@ -118,8 +122,81 @@ static void kline_frames() {
     TEST_ASSERT_FALSE(isPending({0x7F, 0x21, 0x12}));
 }
 
+// Linhas "a | b | c" de um arquivo de vetores (vectors/*.txt), sem comentários nem linhas vazias.
+static std::vector<std::vector<std::string>> readVectors(const char* name) {
+    std::vector<std::vector<std::string>> rows;
+    std::ifstream f(std::string(VECTORS_DIR) + "/" + name);
+    TEST_ASSERT_TRUE_MESSAGE(f.good(), name);
+    std::string line;
+    while (std::getline(f, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        std::vector<std::string> cols;
+        std::stringstream ss(line);
+        std::string col;
+        while (std::getline(ss, col, '|')) {
+            size_t a = col.find_first_not_of(' '), b = col.find_last_not_of(' ');
+            cols.push_back(a == std::string::npos ? "" : col.substr(a, b - a + 1));
+        }
+        rows.push_back(cols);
+    }
+    return rows;
+}
+
+static void sid901_shared_vectors() {
+    auto rows = readVectors("sid901.txt");
+    TEST_ASSERT_TRUE(rows.size() >= 4);
+    for (auto& r : rows) {
+        TEST_ASSERT_EQUAL_MESSAGE(5, r.size(), r[0].c_str());
+        auto d = hexBytes(r[2].c_str());
+        std::vector<uint8_t> c;
+        if (r[3] != "-") c = hexBytes(r[3].c_str());
+        Sid901Live v;
+        TEST_ASSERT_TRUE_MESSAGE(sid901Decode(d.data(), d.size(), c.data(), c.size(), v), r[0].c_str());
+        std::map<std::string, double> got = {
+            {"rpm", v.rpm}, {"railBar", v.railBar}, {"pedalPct", v.pedalPct}, {"airKgH", v.airKgH},
+            {"batteryV", v.batteryV}, {"coolantC", v.coolantC}, {"intakeC", v.intakeC}, {"fuelC", v.fuelC},
+            {"injection", v.injection}, {"secondsRunning", v.secondsRunning}, {"engineRunning", v.engineRunning},
+            {"acRequest", v.acRequest}, {"acCompressor", v.acCompressor}};
+        std::stringstream kv(r[4]);
+        std::string item;
+        int checked = 0;
+        while (kv >> item) {
+            auto eq = item.find('=');
+            std::string key = item.substr(0, eq), msg = r[0] + ": " + key;
+            TEST_ASSERT_TRUE_MESSAGE(got.count(key), msg.c_str());
+            TEST_ASSERT_FLOAT_WITHIN_MESSAGE(0.01, std::stod(item.substr(eq + 1)), got[key], msg.c_str());
+            checked++;
+        }
+        TEST_ASSERT_TRUE(checked >= 10);
+        if (c.empty()) TEST_ASSERT_EQUAL_MESSAGE(-1, v.engineRunning, r[0].c_str());
+    }
+}
+
+static void dtc_shared_vectors() {
+    auto rows = readVectors("dtc.txt");
+    TEST_ASSERT_TRUE(rows.size() >= 3);
+    for (auto& r : rows) {
+        std::vector<Dtc> out;
+        bool ok = dtc::parse(hexBytes(r[1].c_str()), out);
+        if (r[2] == "ERRO") {
+            TEST_ASSERT_FALSE_MESSAGE(ok, r[0].c_str());
+            continue;
+        }
+        TEST_ASSERT_TRUE_MESSAGE(ok, r[0].c_str());
+        std::string got;
+        char buf[16];
+        for (auto& e : out) {
+            snprintf(buf, sizeof buf, "%s%s:%02X", got.empty() ? "" : " ", e.code, e.status);
+            got += buf;
+        }
+        TEST_ASSERT_EQUAL_STRING_MESSAGE(r[2] == "-" ? "" : r[2].c_str(), got.c_str(), r[0].c_str());
+    }
+}
+
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(sid901_shared_vectors);
+    RUN_TEST(dtc_shared_vectors);
     RUN_TEST(sid901_real_idle_sample);
     RUN_TEST(elm_lines_and_bytes);
     RUN_TEST(only_read_requests_are_allowed);

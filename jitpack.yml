@@ -1,0 +1,5 @@
+# Build da lib Kotlin (pasta kotlin/) no JitPack.
+jdk:
+  - openjdk17
+install:
+  - cd kotlin && ./gradlew --no-daemon test publishToMavenLocal

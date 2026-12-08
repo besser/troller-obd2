@@ -114,9 +114,44 @@ build_flags = -std=gnu++17
 
 Testes no PC: `cd cpp && pio test -e native`.
 
+## Biblioteca Kotlin (Android e JVM)
+
+Kotlin/JVM puro, sem dependência do Android, em `kotlin/`. Pacote `br.com.bessersoft.trollerobd.obd`:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `Elm327.kt` | `Elm327`: conversa com o adaptador por qualquer `ObdTransport` (Bluetooth, BLE, Wi-Fi: o app implementa), conexão nas 3 formas, `3E`, modo escuta (`ATMA`). `Kwp`: constantes, bytes, NRC, bloqueio de serviços que gravam ou acionam |
+| `Sid901.kt` | `Sid901.decode`: blocos `21 01` e `21 02` → `Sid901Live` |
+| `Dtc.kt` | serviço 18: códigos, situação e descrição |
+| `KwpSniff.kt` | interpreta as linhas do `ATMA` (quadros com cabeçalho e checksum) |
+
+Distribuída pelo [JitPack](https://jitpack.io/#besser/troller-obd2) a partir das tags `kotlin-vX.Y.Z`:
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+
+// app/build.gradle.kts
+dependencies {
+    implementation("com.github.besser:troller-obd2:kotlin-v0.1.0")
+}
+```
+
+Testes no PC: `cd kotlin && ./gradlew test` (JDK 17 ou mais novo).
+
+## Vetores de teste
+
+A pasta `vectors/` tem quadros reais capturados no carro e os valores esperados de cada campo (`sid901.txt`), mais respostas do serviço 18 e os códigos esperados (`dtc.txt`). As libs C++ e Kotlin leem os mesmos arquivos nos testes. Se uma fórmula mudar numa lib e não na outra, o teste da que ficou para trás falha.
+
 ## Contribuições
 
-Capturas de outros Troller (outros anos e versões da central), fórmulas confirmadas com scanner e correções são bem-vindas. Abra uma issue com os bytes crus (`61 01 ...`) e o que o painel ou o scanner mostrava no mesmo momento. **Apague o VIN** antes de publicar.
+Capturas de outros Troller (outros anos e versões da central), fórmulas confirmadas com scanner e correções são bem-vindas. Abra uma issue com os bytes crus (`61 01 ...`) e o que o painel ou o scanner mostrava no mesmo momento. Uma captura confirmada vira uma linha nova em `vectors/sid901.txt`. **Apague o VIN** antes de publicar.
 
 ## Licença
 
