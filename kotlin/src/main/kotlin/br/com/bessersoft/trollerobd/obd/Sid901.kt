@@ -38,7 +38,8 @@ object Sid901 {
             secondsRunning = d[21],
             engineRunning = c.getOrNull(0)?.let { it and 0x03 != 0 },
             acRequest = c.getOrNull(1)?.let { it != 0 },
-            acCompressor = c.getOrNull(2)?.let { it != 0 },
+            // c06 ≠ 0 = compressor engatado; c02 é o contrário (os dois alternam com o A/C ligado).
+            acCompressor = c.getOrNull(6)?.let { it != 0 },
         )
     }
 }

@@ -17,7 +17,7 @@ struct Sid901Live {
     int secondsRunning = 0;
     int8_t engineRunning = -1;  // -1 = sem o bloco 21 02
     int8_t acRequest = -1;
-    int8_t acCompressor = -1;
+    int8_t acCompressor = -1;  // embreagem do compressor engatada (c06)
 };
 
 /** `d` = dados do 21 01 sem o `61 01`; `c` = dados do 21 02 sem o `61 02` (pode ser vazio). */

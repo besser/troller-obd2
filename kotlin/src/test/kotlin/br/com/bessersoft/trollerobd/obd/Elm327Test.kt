@@ -99,7 +99,7 @@ class Elm327Test {
         assertEquals(255, v.secondsRunning)
         assertEquals(true, v.engineRunning)
         assertEquals(true, v.acRequest)
-        assertEquals(false, v.acCompressor)
+        assertEquals(true, v.acCompressor)
         assertEquals(null, Sid901.decode(d.take(20)))
         // Teste 2, 01:37:09, pisada forte: b10=0x6F b11=0x02 -> 623 = 62,3 %
         val kick = d.toMutableList().also { it[10] = 0x6F; it[11] = 0x02 }

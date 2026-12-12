@@ -74,7 +74,8 @@ Valores típicos em marcha lenta: 750–810 rpm, ~307 bar no rail e ~62 kg/h de 
 |---|---|
 | c00 | `03` com o motor funcionando |
 | c01 | `01` = pedido do ar-condicionado (botão) |
-| c02, c06 | alternam com o A/C ligado: compressor/embreagem ciclando |
+| c02 | `01` = compressor desengatado (também com o A/C desligado) |
+| c06 | `01` = compressor engatado; com o A/C ligado alterna com c02 (embreagem ciclando) |
 | c05 | `0x20` = motor parado |
 
 ## Cliente Python

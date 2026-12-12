@@ -30,7 +30,7 @@ static void sid901_real_idle_sample() {
     TEST_ASSERT_EQUAL(255, v.secondsRunning);
     TEST_ASSERT_EQUAL(1, v.engineRunning);
     TEST_ASSERT_EQUAL(1, v.acRequest);
-    TEST_ASSERT_EQUAL(0, v.acCompressor);
+    TEST_ASSERT_EQUAL(1, v.acCompressor);
     d[10] = 0x6F;  // pisada forte do Teste 2: b10/b11 = 6F 02 -> 62,3 %
     d[11] = 0x02;
     TEST_ASSERT_TRUE(sid901Decode(d.data(), d.size(), nullptr, 0, v));

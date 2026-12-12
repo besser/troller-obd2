@@ -15,6 +15,7 @@ bool sid901Decode(const uint8_t* d, size_t n, const uint8_t* c, size_t cn, Sid90
     v.secondsRunning = d[21];
     v.engineRunning = (c && cn > 0) ? ((c[0] & 0x03) != 0) : -1;
     v.acRequest = (c && cn > 1) ? (c[1] != 0) : -1;
-    v.acCompressor = (c && cn > 2) ? (c[2] != 0) : -1;
+    // c06 ≠ 0 = compressor engatado; c02 é o contrário (os dois alternam com o A/C ligado). Visto no carro em 12/12.
+    v.acCompressor = (c && cn > 6) ? (c[6] != 0) : -1;
     return true;
 }
